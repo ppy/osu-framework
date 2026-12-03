@@ -90,6 +90,7 @@ namespace osu.Framework.Tests.Visual.Containers
         }
 
         [Test]
+        [Ignore("Disabled for performance reasons, see https://github.com/ppy/osu-framework/blob/86ab98475238c0773dfede8965091f0e53074408/osu.Framework/Graphics/Containers/CompositeDrawable.cs#L252-L256")]
         public void TestFlattening()
         {
             DrawNodeInspectingContainer container = null;
