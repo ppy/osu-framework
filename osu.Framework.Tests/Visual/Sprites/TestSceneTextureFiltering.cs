@@ -32,11 +32,7 @@ namespace osu.Framework.Tests.Visual.Sprites
                 store: host.CreateTextureLoaderStore(new NamespacedResourceStore<byte[]>(game.Resources, "Textures")),
                 filteringMode: TextureFilteringMode.Nearest
             );
-        }
 
-        [SetUpSteps]
-        public void Setup()
-        {
             Child = new GridContainer
             {
                 RelativeSizeAxes = Axes.Both,
