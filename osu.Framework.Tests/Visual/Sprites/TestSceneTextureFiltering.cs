@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using osu.Framework.Allocation;
+using osu.Framework.Extensions.ObjectExtensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Rendering;
@@ -41,7 +42,7 @@ namespace osu.Framework.Tests.Visual.Sprites
                 RelativeSizeAxes = Axes.Both,
                 RowDimensions = new[] { new Dimension() },
                 ColumnDimensions = new[] { new Dimension(), new Dimension() },
-                Content = new Drawable[][]
+                Content = new[]
                 {
                     new Drawable[]
                     {
@@ -98,8 +99,10 @@ namespace osu.Framework.Tests.Visual.Sprites
 
         protected override void Dispose(bool isDisposing)
         {
-            linear?.Dispose();
-            nearest?.Dispose();
+            if (linear.IsNotNull())
+                linear.Dispose();
+            if (nearest.IsNotNull())
+                nearest.Dispose();
 
             base.Dispose(isDisposing);
         }
