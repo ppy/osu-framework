@@ -2,10 +2,6 @@
   <PropertyGroup>
     <CodesignKey>iPhone Developer</CodesignKey>
     <NullabilityInfoContextSupport>true</NullabilityInfoContextSupport>
-    <!-- MT7091 occurs when referencing a .framework bundle that consists of a static library.
-         It only warns about not copying the library to the app bundle to save space,
-         so there's nothing to be worried about. -->
-    <NoWarn>$(NoWarn);MT7091</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <NativeReference Include="$(MSBuildThisFileDirectory)osu.Framework.iOS\runtimes\ios\native\bass.xcframework" Kind="Framework" SmartLink="false" ForceLoad="true" />
