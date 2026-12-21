@@ -318,7 +318,7 @@ namespace osu.Framework.Platform.SDL3
                 }
             }
 
-            Logger.Log($@"SDL event handled in filter: {SDL_GetEventDescription(e)}");
+            Logger.Log($@"SDL event handled in filter (tid={Environment.CurrentManagedThreadId}): {SDL_GetEventDescription(e)}");
         }
 
         /// <summary>
