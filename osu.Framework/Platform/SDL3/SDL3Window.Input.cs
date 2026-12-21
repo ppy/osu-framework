@@ -610,43 +610,6 @@ namespace osu.Framework.Platform.SDL3
             }
         }
 
-        private void mouseButtonFromPen(bool pressed, byte penButton, out MouseButton button, out SDL_MouseButtonFlags buttonFlag)
-        {
-            switch (penButton)
-            {
-                case 0:
-                    button = MouseButton.Left;
-                    buttonFlag = SDL_MouseButtonFlags.SDL_BUTTON_LMASK;
-                    break;
-
-                case 1:
-                    button = MouseButton.Right;
-                    buttonFlag = SDL_MouseButtonFlags.SDL_BUTTON_RMASK;
-                    break;
-
-                case 2:
-                    button = MouseButton.Middle;
-                    buttonFlag = SDL_MouseButtonFlags.SDL_BUTTON_MMASK;
-                    break;
-
-                case 3:
-                    button = MouseButton.Button1;
-                    buttonFlag = SDL_MouseButtonFlags.SDL_BUTTON_X1MASK;
-                    break;
-
-                case 4:
-                    button = MouseButton.Button2;
-                    buttonFlag = SDL_MouseButtonFlags.SDL_BUTTON_X2MASK;
-                    break;
-
-                default:
-                    Logger.Log($"unknown pen button index: {penButton}, ignoring...");
-                    button = MouseButton.Button3;
-                    buttonFlag = 0;
-                    break;
-            }
-        }
-
         #endregion
 
         /// <summary>
