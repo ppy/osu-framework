@@ -304,8 +304,19 @@ namespace osu.Framework.Platform.SDL3
             if (sdlEventLoggingVerbosity < 1)
                 return;
 
-            if (sdlEventLoggingVerbosity < 2 && e.Type == SDL_EventType.SDL_EVENT_MOUSE_MOTION)
-                return;
+            if (sdlEventLoggingVerbosity < 2)
+            {
+                switch (e.Type)
+                {
+                    case SDL_EventType.SDL_EVENT_MOUSE_MOTION:
+                    case SDL_EventType.SDL_EVENT_FINGER_MOTION:
+                    case SDL_EventType.SDL_EVENT_PEN_AXIS:
+                    case SDL_EventType.SDL_EVENT_PEN_MOTION:
+                    case SDL_EventType.SDL_EVENT_GAMEPAD_AXIS_MOTION:
+                    case SDL_EventType.SDL_EVENT_JOYSTICK_AXIS_MOTION:
+                        return;
+                }
+            }
 
             Logger.Log($@"SDL event handled in filter: {SDL_GetEventDescription(e)}");
         }
