@@ -2573,6 +2573,11 @@ namespace osu.Framework.Input.Bindings
         /// </summary>
         At,
 
+        /// <summary>
+        /// The 'ć' key.
+        /// </summary>
+        Cacute,
+
         #endregion
     }
 }

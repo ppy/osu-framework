@@ -176,7 +176,8 @@ namespace osu.Framework.Platform.SDL3
             (InputKey.LeftParen, (Key)InputKey.LeftParen, SDL_Keycode.SDLK_LEFTPAREN, SDL_Scancode.SDL_SCANCODE_UNKNOWN),
             (InputKey.Caret, (Key)InputKey.Caret, SDL_Keycode.SDLK_CARET, SDL_Scancode.SDL_SCANCODE_UNKNOWN),
             (InputKey.Less, (Key)InputKey.Less, SDL_Keycode.SDLK_LESS, SDL_Scancode.SDL_SCANCODE_UNKNOWN),
-            (InputKey.At, (Key)InputKey.At, SDL_Keycode.SDLK_AT, SDL_Scancode.SDL_SCANCODE_UNKNOWN));
+            (InputKey.At, (Key)InputKey.At, SDL_Keycode.SDLK_AT, SDL_Scancode.SDL_SCANCODE_UNKNOWN),
+            (InputKey.Cacute, (Key)InputKey.Cacute, (SDL_Keycode)263, SDL_Scancode.SDL_SCANCODE_UNKNOWN));
 
         private static readonly ImmutableDictionary<SDL_Keycode, Key> keycode_mapping = key_mapping.Where(k => k.Item3 != SDL_Keycode.SDLK_UNKNOWN)
                                                                                                    .ToImmutableDictionary(k => k.Item3, v => v.Item2);
