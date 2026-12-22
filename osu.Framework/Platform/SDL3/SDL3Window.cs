@@ -304,10 +304,21 @@ namespace osu.Framework.Platform.SDL3
             if (sdlEventLoggingVerbosity < 1)
                 return;
 
-            if (sdlEventLoggingVerbosity < 2 && e.Type == SDL_EventType.SDL_EVENT_MOUSE_MOTION)
-                return;
+            if (sdlEventLoggingVerbosity < 2)
+            {
+                switch (e.Type)
+                {
+                    case SDL_EventType.SDL_EVENT_MOUSE_MOTION:
+                    case SDL_EventType.SDL_EVENT_FINGER_MOTION:
+                    case SDL_EventType.SDL_EVENT_PEN_AXIS:
+                    case SDL_EventType.SDL_EVENT_PEN_MOTION:
+                    case SDL_EventType.SDL_EVENT_GAMEPAD_AXIS_MOTION:
+                    case SDL_EventType.SDL_EVENT_JOYSTICK_AXIS_MOTION:
+                        return;
+                }
+            }
 
-            Logger.Log($@"SDL event handled in filter: {SDL_GetEventDescription(e)}");
+            Logger.Log($@"SDL event handled in filter (tid={Environment.CurrentManagedThreadId}): {SDL_GetEventDescription(e)}");
         }
 
         /// <summary>
@@ -362,6 +373,82 @@ namespace osu.Framework.Platform.SDL3
 
                 case SDL_EventType.SDL_EVENT_MOUSE_WHEEL:
                     handleMouseWheelEvent(e.wheel);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_JOYSTICK_AXIS_MOTION:
+                    handleJoyAxisEvent(e.jaxis);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_JOYSTICK_BALL_MOTION:
+                    handleJoyBallEvent(e.jball);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_JOYSTICK_HAT_MOTION:
+                    handleJoyHatEvent(e.jhat);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_JOYSTICK_BUTTON_DOWN:
+                case SDL_EventType.SDL_EVENT_JOYSTICK_BUTTON_UP:
+                    handleJoyButtonEvent(e.jbutton);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_JOYSTICK_ADDED:
+                case SDL_EventType.SDL_EVENT_JOYSTICK_REMOVED:
+                    handleJoyDeviceEvent(e.jdevice);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_GAMEPAD_AXIS_MOTION:
+                    handleControllerAxisEvent(e.gaxis);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+                case SDL_EventType.SDL_EVENT_GAMEPAD_BUTTON_UP:
+                    handleControllerButtonEvent(e.gbutton);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_GAMEPAD_ADDED:
+                case SDL_EventType.SDL_EVENT_GAMEPAD_REMOVED:
+                case SDL_EventType.SDL_EVENT_GAMEPAD_REMAPPED:
+                    handleControllerDeviceEvent(e.gdevice);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_FINGER_DOWN:
+                case SDL_EventType.SDL_EVENT_FINGER_UP:
+                case SDL_EventType.SDL_EVENT_FINGER_MOTION:
+                case SDL_EventType.SDL_EVENT_FINGER_CANCELED:
+                    handleTouchFingerEvent(e.tfinger);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_PEN_PROXIMITY_IN:
+                case SDL_EventType.SDL_EVENT_PEN_PROXIMITY_OUT:
+                    handlePenProximityEvent(e.pproximity);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_PEN_DOWN:
+                case SDL_EventType.SDL_EVENT_PEN_UP:
+                    handlePenTouchEvent(e.ptouch);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_PEN_BUTTON_DOWN:
+                case SDL_EventType.SDL_EVENT_PEN_BUTTON_UP:
+                    handlePenButtonEvent(e.pbutton);
+                    logFilteredEvent(e);
+                    return false;
+
+                case SDL_EventType.SDL_EVENT_PEN_MOTION:
+                    handlePenMotionEvent(e.pmotion);
                     logFilteredEvent(e);
                     return false;
             }
@@ -579,74 +666,11 @@ namespace osu.Framework.Platform.SDL3
                     handleKeymapChangedEvent();
                     break;
 
-                case SDL_EventType.SDL_EVENT_JOYSTICK_AXIS_MOTION:
-                    handleJoyAxisEvent(e.jaxis);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_JOYSTICK_BALL_MOTION:
-                    handleJoyBallEvent(e.jball);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_JOYSTICK_HAT_MOTION:
-                    handleJoyHatEvent(e.jhat);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_JOYSTICK_BUTTON_DOWN:
-                case SDL_EventType.SDL_EVENT_JOYSTICK_BUTTON_UP:
-                    handleJoyButtonEvent(e.jbutton);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_JOYSTICK_ADDED:
-                case SDL_EventType.SDL_EVENT_JOYSTICK_REMOVED:
-                    handleJoyDeviceEvent(e.jdevice);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_GAMEPAD_AXIS_MOTION:
-                    handleControllerAxisEvent(e.gaxis);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_GAMEPAD_BUTTON_DOWN:
-                case SDL_EventType.SDL_EVENT_GAMEPAD_BUTTON_UP:
-                    handleControllerButtonEvent(e.gbutton);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_GAMEPAD_ADDED:
-                case SDL_EventType.SDL_EVENT_GAMEPAD_REMOVED:
-                case SDL_EventType.SDL_EVENT_GAMEPAD_REMAPPED:
-                    handleControllerDeviceEvent(e.gdevice);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_FINGER_DOWN:
-                case SDL_EventType.SDL_EVENT_FINGER_UP:
-                case SDL_EventType.SDL_EVENT_FINGER_MOTION:
-                case SDL_EventType.SDL_EVENT_FINGER_CANCELED:
-                    handleTouchFingerEvent(e.tfinger);
-                    break;
-
                 case SDL_EventType.SDL_EVENT_DROP_FILE:
                 case SDL_EventType.SDL_EVENT_DROP_TEXT:
                 case SDL_EventType.SDL_EVENT_DROP_BEGIN:
                 case SDL_EventType.SDL_EVENT_DROP_COMPLETE:
                     handleDropEvent(e.drop);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_PEN_PROXIMITY_IN:
-                case SDL_EventType.SDL_EVENT_PEN_PROXIMITY_OUT:
-                    handlePenProximityEvent(e.pproximity);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_PEN_DOWN:
-                case SDL_EventType.SDL_EVENT_PEN_UP:
-                    handlePenTouchEvent(e.ptouch);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_PEN_BUTTON_DOWN:
-                case SDL_EventType.SDL_EVENT_PEN_BUTTON_UP:
-                    handlePenButtonEvent(e.pbutton);
-                    break;
-
-                case SDL_EventType.SDL_EVENT_PEN_MOTION:
-                    handlePenMotionEvent(e.pmotion);
                     break;
             }
         }
